@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Launch UI Motion</title>
-    <link rel="stylesheet" href="./launch-template.css">
     <style>
 :root {
   --preview-scale: 1;
@@ -598,62 +597,6 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
         
       </div>
     </section>
-    <script>
-      window.scene = { duration: 8.5, fps: 30, width: 1920, height: 1080 };
-      window.seekTo = (t) => {};
-      window.__LAUNCH_SPEC__ = {
-  "template": "agent-work",
-  "duration": 8.5,
-  "page": {
-    "brand": "Design",
-    "nav": [
-      "Overview",
-      "Launch",
-      "Settings"
-    ],
-    "heading": "Product dashboard",
-    "body": "A focused launch animation.",
-    "controls": []
-  },
-  "content": {
-    "userPrompt": "Add controls for the globe and options to see different breakpoints.",
-    "agentName": "Claude",
-    "statusWord": "Soldering",
-    "art": "globe-dark",
-    "tabs": [
-      "Help me design a…",
-      "Interactive landing…"
-    ],
-    "tasks": [
-      "Read current page layout and components",
-      "Build tweaks state with defaults",
-      "Create floating tweaks panel UI",
-      "Add arc and city toggle controls",
-      "Add breakpoint viewport switcher"
-    ]
-  },
-  "style": {
-    "bg": "#faf9f5",
-    "surface": "#ffffff",
-    "surface2": "#f1efe9",
-    "text": "#1f1e1b",
-    "muted": "#6e6a60",
-    "accent": "#d97757",
-    "success": "#3f8f6b",
-    "warning": "#ffcf5a",
-    "border": "rgba(31,30,27,0.13)",
-    "radiusCard": 22,
-    "radiusControl": 14,
-    "fontUi": "Inter, 'Helvetica Neue', system-ui, sans-serif"
-  },
-  "title": "Launch UI Motion",
-  "target": {},
-  "steps": [],
-  "screenshot": "",
-  "callout": "Focus this interaction"
-};
-    </script>
     <script src="./template-runtime.js"></script>
-    <script src="./qc-runtime.js"></script>
   </body>
 </html>

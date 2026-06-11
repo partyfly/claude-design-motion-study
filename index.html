@@ -3,255 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Design Launch Film — A Motion Study</title>
+<title>Full film — Claude Design Launch Motion Study</title>
 <style>
-  :root {
-    --bg: #faf9f5; --surface: #ffffff; --surface2: #f1efe9;
-    --text: #1f1e1b; --muted: #6e6a60; --accent: #d97757;
-    --border: rgba(31,30,27,.13);
-    --serif: Georgia, 'Times New Roman', serif;
-  }
+  :root { --bg: #0f0e0c; --text: #faf9f5; --muted: #8a8780; --accent: #d97757; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.55 Inter, 'Helvetica Neue', system-ui, sans-serif; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 28px 80px; }
-
-  header h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 44px; letter-spacing: -.01em; }
-  header h1 .mark { color: var(--accent); }
-  header p.sub { margin: 14px 0 0; max-width: 760px; color: var(--muted); font-size: 17px; }
-  .stats { display: flex; gap: 26px; margin-top: 22px; color: var(--muted); font-size: 14px; }
-  .stats b { color: var(--text); font-weight: 650; }
-
-  .disclaimer { margin: 30px 0 0; padding: 16px 20px; border: 1px solid var(--border);
-    border-left: 3px solid var(--accent); border-radius: 10px; background: var(--surface);
-    color: var(--muted); font-size: 13.5px; max-width: 860px; }
-  .disclaimer b { color: var(--text); }
-
-  .arc { display: flex; flex-wrap: wrap; gap: 8px; margin: 38px 0 10px; }
-  .arc span { height: 30px; display: inline-flex; align-items: center; padding: 0 13px;
-    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
-    color: var(--muted); font-size: 12.5px; }
-  .arc span i { font-style: normal; color: var(--accent); margin-right: 7px; font-weight: 700; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 24px; margin-top: 26px; }
-  .card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-    background: var(--surface); box-shadow: 0 14px 40px rgba(31,30,27,.07);
-    cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 22px 56px rgba(31,30,27,.12); }
-  .poster { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface2); }
-  .poster iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-    border: 0; transform-origin: top left; pointer-events: none; }
-  .poster .play { position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px;
-    display: grid; place-items: center; border-radius: 50%; background: rgba(31,30,27,.82);
-    color: #faf9f5; font-size: 15px; padding-left: 3px; }
-  .meta { padding: 14px 16px 16px; }
-  .meta .row1 { display: flex; align-items: baseline; gap: 10px; }
-  .meta .num { color: var(--accent); font-weight: 800; font-size: 13px; }
-  .meta .name { font-weight: 700; font-size: 16px; }
-  .meta .dur { margin-left: auto; color: var(--muted); font-size: 12.5px; }
-  .meta .tmpl { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 999px;
-    background: var(--surface2); color: var(--muted); font-size: 12px; }
-  .meta .beat { margin: 9px 0 0; color: var(--muted); font-size: 13.5px; }
-
-  .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
-    background: rgba(31,30,27,.66); z-index: 50; padding: 4vh 4vw; }
-  .modal.on { display: flex; }
-  .player { width: min(1280px, 92vw); background: var(--surface); border-radius: 16px;
-    overflow: hidden; box-shadow: 0 50px 140px rgba(0,0,0,.4); }
-  .screen { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; }
-  .screen iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-    border: 0; transform-origin: top left; }
-  .bar { display: flex; align-items: center; gap: 14px; padding: 13px 18px; }
-  .bar button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%;
-    background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; }
-  .bar input[type=range] { flex: 1; accent-color: var(--accent); }
-  .bar .time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13.5px; min-width: 86px; text-align: right; }
-  .bar .title { font-weight: 650; font-size: 14.5px; }
-  .bar .close { margin-left: 6px; }
-
-  footer { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 13.5px; max-width: 860px; }
-  footer h2 { font-family: var(--serif); font-weight: 500; color: var(--text); font-size: 22px; }
-  footer code { background: var(--surface2); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.5 Inter, 'Helvetica Neue', system-ui, sans-serif; overflow: hidden; }
+  .stagebox { position: absolute; inset: 0 0 64px 0; }
+  .stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(0.5); background: #faf9f5; border-radius: 6px;
+    overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.5); }
+  .stage iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    border: 0; opacity: 0; pointer-events: none; }
+  .stage iframe.on { opacity: 1; }
+  .hud { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex;
+    align-items: center; gap: 16px; padding: 0 20px; background: rgba(15,14,12,.92); }
+  .hud button { width: 38px; height: 38px; border: 1px solid rgba(250,249,245,.22);
+    border-radius: 50%; background: transparent; color: var(--text); font-size: 14px; cursor: pointer; }
+  .hud .label { min-width: 220px; font-size: 13px; color: var(--muted); }
+  .hud .label b { color: var(--text); font-weight: 650; }
+  .hud .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12.5px; min-width: 100px; text-align: right; }
+  .hud a { color: var(--muted); text-decoration: none; font-size: 12.5px; }
+  .hud a:hover { color: var(--text); }
+  .rail { position: relative; flex: 1; height: 26px; cursor: pointer; }
+  .rail .track { position: absolute; left: 0; right: 0; top: 11px; height: 4px;
+    border-radius: 99px; background: rgba(250,249,245,.16); }
+  .rail .fill { position: absolute; left: 0; top: 11px; height: 4px; border-radius: 99px;
+    background: var(--accent); width: 0; }
+  .rail .tick { position: absolute; top: 8px; width: 1.5px; height: 10px; background: rgba(250,249,245,.3); }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1><span class="mark">✳</span> Claude Design Launch Film — <em>A Motion Study</em></h1>
-    <p class="sub">A shot-by-shot engineering recreation of the Claude Design launch video.
-      Every frame here is rendered live in your browser from declarative JSON specs by a
-      deterministic motion engine — synthetic SVG/CSS only. 逐镜复刻研究:所有画面均为引擎实时合成,无任何原片素材。</p>
-    <div class="stats">
-      <span><b>12</b> shots</span><span><b>81.6</b>s</span><span><b>1920×1080</b> live</span>
-      <span><b>0</b> video assets — pure HTML/CSS/JS</span>
-    </div>
-    <div class="disclaimer">
-      <b>Unofficial study.</b> Not affiliated with, sponsored or endorsed by Anthropic.
-      "Claude" and related marks belong to Anthropic PBC; the original launch film is © its owners.
-      This repository contains no frames, audio or assets from the original video — only original
-      code that re-stages its motion design for engineering research. 非官方研究项目,与 Anthropic 无关;仓库不含原片任何素材。
-    </div>
-  </header>
-
-  <div class="arc" aria-label="story arc">
-    <span><i>1</i>Invitation</span><span><i>2</i>Grounding</span><span><i>3</i>Instant creation</span>
-    <span><i>4</i>Working personality</span><span><i>5</i>Transparent agency</span>
-    <span><i>6</i>Conversational iteration</span><span><i>7</i>Direct control</span>
-    <span><i>8</i>Breadth of artifacts</span><span><i>9</i>Collaboration</span>
-    <span><i>10</i>Ecosystem exit</span><span><i>11</i>Climax → brand</span>
-  </div>
-
-  <div class="grid" id="grid"></div>
-
-  <footer>
-    <h2>How this works</h2>
-    <p>Each shot is a self-contained page exposing <code>window.seekTo(t)</code> — a pure function
-      of time (no wall-clock, no CSS animations). The scrubber in the player drives that function
-      directly, which is also how the QC harness and the final renderer work. The authoring agent
-      only writes JSON (template, copy, durations); easing, camera clamps, cursor paths, layout and
-      typography live in the engine — an "aesthetic firewall" so a model without taste cannot
-      produce an ugly frame.</p>
-    <p>每个分镜都是独立页面,暴露纯函数 <code>seekTo(t)</code>;播放器的进度条直接驱动它逐帧渲染。
-      创作侧只写 JSON spec,所有美学决策(缓动、运镜、布局、字体)由确定性引擎承担。</p>
-  </footer>
+<div class="stagebox"><div class="stage" id="stage"><div class="loading" id="loading">Loading 12 shots…</div></div></div>
+<div class="hud">
+  <button id="pp" aria-label="play/pause">⏸</button>
+  <span class="label" id="label"></span>
+  <div class="rail" id="rail"><div class="track"></div><div class="fill" id="fill"></div></div>
+  <span class="time" id="time"></span>
+  <a href="https://github.com/partyfly/claude-design-motion-study" target="_blank" rel="noopener">unofficial motion study · no original assets</a>
 </div>
-
-<div class="modal" id="modal">
-  <div class="player">
-    <div class="screen"><iframe id="pframe"></iframe></div>
-    <div class="bar">
-      <button id="pp" aria-label="play/pause">⏸</button>
-      <span class="title" id="ptitle"></span>
-      <input type="range" id="scrub" min="0" max="1000" value="0">
-      <span class="time" id="ptime">0.00 / 0.00</span>
-      <button class="close" id="pclose" aria-label="close">✕</button>
-    </div>
-  </div>
-</div>
-
 <script>
 const SHOTS = [
-  { dir: "shots/01-hero", name: "Hero prompt", tmpl: "hero-prompt", dur: 12.0, poster: 10.6,
-    beat: "Logo settles → composer pops → files attach → the prompt types → Send → the text collapses to a dot → the globe reveals while a status card cycles Designing… 开场连续五拍,一镜到底。" },
-  { dir: "shots/02-ask", name: "Ask for tweaks", tmpl: "ask-popover", dur: 5.5, poster: 4.0,
-    beat: "A popover under the Tweaks pill: type a follow-up request, hit Send. Iteration is just asking. 迭代=继续提问。" },
-  { dir: "shots/03-agent", name: "Agent at work", tmpl: "agent-work", dur: 8.5, poster: 5.8,
-    beat: "Soldering… — tool chips pop, the Progress card ticks tasks with a drawn strikethrough, then the camera pulls back to the editor. 透明的执行过程。" },
-  { dir: "shots/04-globe-panel", name: "The payoff panel", tmpl: "canvas-tour", dur: 6.0, poster: 3.2,
-    beat: "The agent's work landed: a dark in-product panel with breakpoint segments and network sliders, toured by the camera. 提问的兑现。" },
-  { dir: "shots/05-breath", name: "Breath", tmpl: "status-word", dur: 2.4, poster: 1.2,
-    beat: "Prototyping… — a two-second interstitial that keeps the rhythm human. 呼吸位。" },
-  { dir: "shots/06-phone", name: "Phone prototype", tmpl: "canvas-tour", dur: 7.5, poster: 4.0,
-    beat: "A second artifact: chat panel narrates how a meditation app was built while the camera tours the phone. 工件广度之一:手机原型。" },
-  { dir: "shots/07-tweaks", name: "Tweaks & dark mode", tmpl: "tweaks-panel", dur: 8.5, poster: 7.4,
-    beat: "Pick Moss — the phone recolors live; drag a slider; flip Dark mode and Dimming… blinks while everything goes dark. 直接控制。" },
-  { dir: "shots/08-magazine", name: "Magazine spread", tmpl: "canvas-tour", dur: 7.0, poster: 4.6,
-    beat: "A third artifact: an editorial spread, toured while the floating tool pill morphs Comment → Edit text → Knobs → Draw. 工具胶囊弹性变形。" },
-  { dir: "shots/09-comment", name: "Comment-driven edit", tmpl: "comment-edit", dur: 7.5, poster: 6.2,
-    beat: "A comment types in, Queue is clicked, the chart morphs bars → line while the metric counts up. 反馈变成修改。" },
-  { dir: "shots/10-export", name: "Export menu", tmpl: "menu-reveal", dur: 4.5, poster: 3.0,
-    beat: "Click Export — the dropdown staggers in. Your work leaves with you. 生态出口。" },
-  { dir: "shots/11-wall", name: "Screen wall", tmpl: "screen-wall", dur: 6.0, poster: 5.0,
-    beat: "A staggered montage wall of everything made, camera pulling back. 高潮蒙太奇。" },
-  { dir: "shots/12-outro", name: "Brand lockup", tmpl: "title-card", dur: 6.2, poster: 4.6,
-    beat: "The product lockup crossfades to the studio lockup, the name typing on letter by letter. 品牌收尾。" },
+  { dir: "shots/01-hero", name: "Hero prompt", dur: 12.0 },
+  { dir: "shots/02-ask", name: "Ask for tweaks", dur: 5.5 },
+  { dir: "shots/03-agent", name: "Agent at work", dur: 8.5 },
+  { dir: "shots/04-globe-panel", name: "The payoff panel", dur: 6.0 },
+  { dir: "shots/05-breath", name: "Breath", dur: 2.4 },
+  { dir: "shots/06-phone", name: "Phone prototype", dur: 7.5 },
+  { dir: "shots/07-tweaks", name: "Tweaks & dark mode", dur: 8.5 },
+  { dir: "shots/08-magazine", name: "Magazine spread", dur: 7.0 },
+  { dir: "shots/09-comment", name: "Comment-driven edit", dur: 7.5 },
+  { dir: "shots/10-export", name: "Export menu", dur: 4.5 },
+  { dir: "shots/11-wall", name: "Screen wall", dur: 6.0 },
+  { dir: "shots/12-outro", name: "Brand lockup", dur: 6.2 },
 ];
+const TOTAL = SHOTS.reduce((sum, s) => sum + s.dur, 0);
+let offsets = [];
+{ let acc = 0; offsets = SHOTS.map((s) => { const o = acc; acc += s.dur; return o; }); }
 
-const grid = document.getElementById("grid");
-SHOTS.forEach((shot, i) => {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <div class="poster"><iframe loading="lazy" src="${shot.dir}/index.html?play=1"></iframe><span class="play">▶</span></div>
-    <div class="meta">
-      <div class="row1"><span class="num">${String(i + 1).padStart(2, "0")}</span>
-        <span class="name">${shot.name}</span><span class="dur">${shot.dur}s</span></div>
-      <span class="tmpl">${shot.tmpl}</span>
-      <p class="beat">${shot.beat}</p>
-    </div>`;
-  card.addEventListener("click", () => openPlayer(shot, i));
-  grid.appendChild(card);
+const stage = document.getElementById("stage");
+const frames = SHOTS.map((shot) => {
+  const f = document.createElement("iframe");
+  f.src = `${shot.dir}/index.html?t=0`;
+  stage.appendChild(f);
+  return f;
 });
-
-function fitPosters() {
-  document.querySelectorAll(".poster").forEach((p) => {
-    const s = p.clientWidth / 1920;
-    const f = p.querySelector("iframe");
-    if (f) f.style.transform = `scale(${s.toFixed(4)})`;
-  });
-}
-addEventListener("resize", fitPosters);
-requestAnimationFrame(fitPosters);
-
-// ---- modal player: the scrubber drives window.seekTo(t) directly ----
-const modal = document.getElementById("modal");
-const pframe = document.getElementById("pframe");
-const scrub = document.getElementById("scrub");
-const ptime = document.getElementById("ptime");
-const ptitle = document.getElementById("ptitle");
-const ppBtn = document.getElementById("pp");
-let dur = 0, t = 0, playing = false, raf = 0, last = 0;
-
-function fitPlayer() {
-  const screen = pframe.parentElement;
-  pframe.style.transform = `scale(${(screen.clientWidth / 1920).toFixed(4)})`;
-}
-addEventListener("resize", fitPlayer);
-
-function openPlayer(shot, i) {
-  ptitle.textContent = `${String(i + 1).padStart(2, "0")} · ${shot.name}`;
-  modal.classList.add("on");
-  pframe.src = `${shot.dir}/index.html?t=0`;
-  pframe.onload = () => {
-    dur = shot.dur;
-    t = 0; playing = true; last = performance.now();
-    ppBtn.textContent = "⏸";
-    fitPlayer();
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(tick);
-  };
-}
-// shots accept {type:"launch-seek", t} from any origin — works on Pages,
-// file:// and sandboxed previews alike (and reply to launch-ping with the
-// scene duration, which we use to correct our manifest copy if they differ)
-addEventListener("message", (e) => {
-  const data = e.data || {};
-  if (data.type === "launch-scene" && data.duration > 0) dur = data.duration;
-});
-function tick(now) {
-  if (playing) {
-    t = (t + (now - last) / 1000) % dur;
-    seek(t);
+let loaded = 0;
+frames.forEach((f) => f.addEventListener("load", () => {
+  loaded++;
+  if (loaded === frames.length) {
+    document.getElementById("loading").remove();
+    playing = true; last = performance.now();
   }
-  last = now;
-  raf = requestAnimationFrame(tick);
+}));
+
+function fit() {
+  const box = stage.parentElement;
+  const s = Math.min(box.clientWidth / 1920, box.clientHeight / 1080) * 0.96;
+  stage.style.transform = `translate(-50%, -50%) scale(${s.toFixed(4)})`;
 }
-function seek(value) {
-  try { pframe.contentWindow.postMessage({ type: "launch-seek", t: value }, "*"); } catch {}
-  scrub.value = String(Math.round((value / dur) * 1000));
-  ptime.textContent = `${value.toFixed(2)} / ${dur.toFixed(2)}`;
-}
-scrub.addEventListener("input", () => {
-  playing = false; ppBtn.textContent = "▶";
-  t = (Number(scrub.value) / 1000) * dur;
-  seek(t);
+addEventListener("resize", fit); fit();
+
+// shot ticks on the rail
+const rail = document.getElementById("rail");
+offsets.slice(1).forEach((o) => {
+  const tick = document.createElement("i");
+  tick.className = "tick";
+  tick.style.left = `${(o / TOTAL) * 100}%`;
+  rail.appendChild(tick);
 });
-ppBtn.addEventListener("click", () => {
+
+const fill = document.getElementById("fill");
+const label = document.getElementById("label");
+const timeEl = document.getElementById("time");
+const ppBtn = document.getElementById("pp");
+let t = 0, playing = false, last = performance.now(), active = -1;
+
+function render(now) {
+  if (playing) t = (t + (now - last) / 1000) % TOTAL;
+  last = now;
+  let idx = SHOTS.length - 1;
+  for (let i = 0; i < SHOTS.length; i++) {
+    if (t < offsets[i] + SHOTS[i].dur) { idx = i; break; }
+  }
+  if (idx !== active) {
+    frames.forEach((f, i) => f.classList.toggle("on", i === idx));
+    label.innerHTML = `<b>${String(idx + 1).padStart(2, "0")} · ${SHOTS[idx].name}</b> · ${SHOTS[idx].dur}s`;
+    active = idx;
+  }
+  const localT = Math.max(0, t - offsets[idx]);
+  try { frames[idx].contentWindow.postMessage({ type: "launch-seek", t: localT }, "*"); } catch {}
+  fill.style.width = `${(t / TOTAL) * 100}%`;
+  timeEl.textContent = `${t.toFixed(1)} / ${TOTAL.toFixed(1)}s`;
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+function togglePlay() {
   playing = !playing;
   ppBtn.textContent = playing ? "⏸" : "▶";
   last = performance.now();
-});
-function closePlayer() {
-  modal.classList.remove("on");
-  cancelAnimationFrame(raf);
-  playing = false;
-  pframe.src = "about:blank";
 }
-document.getElementById("pclose").addEventListener("click", closePlayer);
-modal.addEventListener("click", (e) => { if (e.target === modal) closePlayer(); });
-addEventListener("keydown", (e) => { if (e.key === "Escape") closePlayer(); });
+ppBtn.addEventListener("click", togglePlay);
+stage.addEventListener("click", togglePlay);
+rail.addEventListener("click", (e) => {
+  const rect = rail.getBoundingClientRect();
+  t = ((e.clientX - rect.left) / rect.width) * TOTAL;
+  last = performance.now();
+});
+addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); togglePlay(); } });
 </script>
 </body>
 </html>

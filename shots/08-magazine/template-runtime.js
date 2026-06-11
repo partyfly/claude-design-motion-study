@@ -1284,6 +1284,15 @@ window.seekTo = (t) => {
   else if (spec.template === "menu-reveal") seekMenuReveal(t);
   else seekCta(t);
 };
+// Embedding contract: hosts (galleries, players) can drive the shot across
+// origin boundaries where direct contentWindow access is blocked.
+window.addEventListener("message", function (event) {
+  const data = event.data || {};
+  if (data.type === "launch-seek" && typeof data.t === "number") window.seekTo(data.t);
+  if (data.type === "launch-ping" && event.source) {
+    event.source.postMessage({ type: "launch-scene", duration: window.scene.duration }, "*");
+  }
+});
 const params = new URLSearchParams(location.search);
 window.seekTo(Number(params.get("t") || 0));
 if (params.get("play") === "1") {

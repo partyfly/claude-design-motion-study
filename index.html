@@ -164,7 +164,7 @@ SHOTS.forEach((shot, i) => {
   const card = document.createElement("div");
   card.className = "card";
   card.innerHTML = `
-    <div class="poster"><iframe loading="lazy" src="${shot.dir}/index.html?t=${shot.poster}"></iframe><span class="play">▶</span></div>
+    <div class="poster"><iframe loading="lazy" src="${shot.dir}/index.html?play=1"></iframe><span class="play">▶</span></div>
     <div class="meta">
       <div class="row1"><span class="num">${String(i + 1).padStart(2, "0")}</span>
         <span class="name">${shot.name}</span><span class="dur">${shot.dur}s</span></div>
@@ -205,7 +205,7 @@ function openPlayer(shot, i) {
   modal.classList.add("on");
   pframe.src = `${shot.dir}/index.html?t=0`;
   pframe.onload = () => {
-    dur = (pframe.contentWindow.scene && pframe.contentWindow.scene.duration) || shot.dur;
+    dur = shot.dur;
     t = 0; playing = true; last = performance.now();
     ppBtn.textContent = "⏸";
     fitPlayer();
@@ -213,6 +213,13 @@ function openPlayer(shot, i) {
     raf = requestAnimationFrame(tick);
   };
 }
+// shots accept {type:"launch-seek", t} from any origin — works on Pages,
+// file:// and sandboxed previews alike (and reply to launch-ping with the
+// scene duration, which we use to correct our manifest copy if they differ)
+addEventListener("message", (e) => {
+  const data = e.data || {};
+  if (data.type === "launch-scene" && data.duration > 0) dur = data.duration;
+});
 function tick(now) {
   if (playing) {
     t = (t + (now - last) / 1000) % dur;
@@ -222,7 +229,7 @@ function tick(now) {
   raf = requestAnimationFrame(tick);
 }
 function seek(value) {
-  try { pframe.contentWindow.seekTo(value); } catch {}
+  try { pframe.contentWindow.postMessage({ type: "launch-seek", t: value }, "*"); } catch {}
   scrub.value = String(Math.round((value / dur) * 1000));
   ptime.textContent = `${value.toFixed(2)} / ${dur.toFixed(2)}`;
 }

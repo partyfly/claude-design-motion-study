@@ -1,0 +1,128 @@
+{
+  "title": "Design launch film (1:1 benchmark replica)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalDuration": 81.6,
+  "storyWarnings": [],
+  "shots": [
+    {
+      "name": "hero",
+      "dir": "01-hero",
+      "template": "hero-prompt",
+      "title": "Launch UI Motion",
+      "duration": 12,
+      "compositionId": "launch-template-shot",
+      "warnings": [
+        {
+          "code": "TYPING_FAST",
+          "message": "typing pace 35.1 chars/s is at the edge of demo speed"
+        }
+      ]
+    },
+    {
+      "name": "ask",
+      "dir": "02-ask",
+      "template": "ask-popover",
+      "title": "Launch UI Motion",
+      "duration": 5.5,
+      "compositionId": "launch-template-shot",
+      "warnings": [
+        {
+          "code": "TYPING_FAST",
+          "message": "typing pace 32.4 chars/s is at the edge of demo speed"
+        }
+      ]
+    },
+    {
+      "name": "agent",
+      "dir": "03-agent",
+      "template": "agent-work",
+      "title": "Launch UI Motion",
+      "duration": 8.5,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "globe-panel",
+      "dir": "04-globe-panel",
+      "template": "canvas-tour",
+      "title": "Launch UI Motion",
+      "duration": 6,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "breath",
+      "dir": "05-breath",
+      "template": "status-word",
+      "title": "Launch UI Motion",
+      "duration": 2.4,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "phone",
+      "dir": "06-phone",
+      "template": "canvas-tour",
+      "title": "Launch UI Motion",
+      "duration": 7.5,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "tweaks",
+      "dir": "07-tweaks",
+      "template": "tweaks-panel",
+      "title": "Launch UI Motion",
+      "duration": 8.5,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "magazine",
+      "dir": "08-magazine",
+      "template": "canvas-tour",
+      "title": "Launch UI Motion",
+      "duration": 7,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "comment",
+      "dir": "09-comment",
+      "template": "comment-edit",
+      "title": "Launch UI Motion",
+      "duration": 7.5,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "export",
+      "dir": "10-export",
+      "template": "menu-reveal",
+      "title": "Launch UI Motion",
+      "duration": 4.5,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "wall",
+      "dir": "11-wall",
+      "template": "screen-wall",
+      "title": "Launch UI Motion",
+      "duration": 6,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    },
+    {
+      "name": "outro",
+      "dir": "12-outro",
+      "template": "title-card",
+      "title": "Launch UI Motion",
+      "duration": 6.2,
+      "compositionId": "launch-template-shot",
+      "warnings": []
+    }
+  ]
+}
